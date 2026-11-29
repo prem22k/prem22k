@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T04:14:16.200Z",
+  "generatedAt": "2026-11-29T14:39:32.686Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -9,7 +9,7 @@
     "blog": "https://premsai.dev/",
     "hireable": true,
     "createdAt": "2024-03-28T07:46:18Z",
-    "accountAgeDays": 975
+    "accountAgeDays": 976
   },
   "overview": {
     "publicRepos": 38,
@@ -18,16 +18,16 @@
     "totalForks": 1,
     "followers": 46,
     "following": 22,
-    "totalSizeKb": 301649
+    "totalSizeKb": 301686
   },
   "contributions": {
     "currentYear": 2026,
-    "yearContributions": 6548,
-    "last12MonthsContributions": 6702,
+    "yearContributions": 6634,
+    "last12MonthsContributions": 6788,
     "yearlyTotals": {
       "2024": 276,
       "2025": 1445,
-      "2026": 6548
+      "2026": 6634
     },
     "calendar": [
       {
@@ -1847,13 +1847,13 @@
       },
       {
         "date": "2026-11-28",
-        "count": 3,
+        "count": 24,
         "level": 1
       },
       {
         "date": "2026-11-29",
-        "count": 0,
-        "level": 0
+        "count": 65,
+        "level": 1
       }
     ]
   },
@@ -1937,8 +1937,28 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2026-11-29T04:14:16.200Z",
+    "fetchedAt": "2026-11-29T14:39:32.686Z",
     "events": [
+      {
+        "date": "29 NOV",
+        "rawDate": "2026-11-29T08:35:44Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "WINDOWS",
+        "repoFullName": "Engine-NEXUS/WINDOWS",
+        "repoUrl": "https://github.com/Engine-NEXUS/WINDOWS",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "29 NOV",
+        "rawDate": "2026-11-29T08:33:49Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "macos",
+        "repoFullName": "Engine-NEXUS/macos",
+        "repoUrl": "https://github.com/Engine-NEXUS/macos",
+        "context": "Pull request activity"
+      },
       {
         "date": "26 NOV",
         "rawDate": "2026-11-26T13:38:22Z",
@@ -1978,26 +1998,6 @@
         "repoFullName": "zync-meet/Zync",
         "repoUrl": "https://github.com/zync-meet/Zync",
         "context": "Pull request activity"
-      },
-      {
-        "date": "22 NOV",
-        "rawDate": "2026-11-22T19:17:13Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "mahayuddh",
-        "repoFullName": "prem22k/mahayuddh",
-        "repoUrl": "https://github.com/prem22k/mahayuddh",
-        "context": "Pull request activity"
-      },
-      {
-        "date": "16 NOV",
-        "rawDate": "2026-11-16T19:33:34Z",
-        "type": "PushEvent",
-        "event": "merged PR",
-        "repository": "mahayuddh",
-        "repoFullName": "prem22k/mahayuddh",
-        "repoUrl": "https://github.com/prem22k/mahayuddh",
-        "context": "One server-ranked board for both tabs, remembered filters"
       }
     ]
   },
