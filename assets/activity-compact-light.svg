@@ -33,7 +33,7 @@
 <text x="324.91" y="255" font-family="InterGlass, -apple-system, BlinkMacSystemFont, &apos;SF Pro Text&apos;, &apos;Segoe UI&apos;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="0.1" fill="#78716C" data-in="p2">Average</text>
 <line x1="302.91" y1="251" x2="318.91" y2="251" stroke="#1C1917" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="2 3"/>
 <line x1="26" y1="381.5" x2="374" y2="381.5" stroke="#E7E5E4" stroke-opacity="1" stroke-width="1"/>
-<path d="M37.86 379V347.15Q37.86 340.15 44.86 340.15H56.86Q63.86 340.15 63.86 347.15V379Q63.86 381 61.86 381H39.86Q37.86 381 37.86 379Z" fill="#1C1917" fill-opacity="0.14"/>
+<path d="M37.86 379V347.09Q37.86 340.09 44.86 340.09H56.86Q63.86 340.09 63.86 347.09V379Q63.86 381 61.86 381H39.86Q37.86 381 37.86 379Z" fill="#1C1917" fill-opacity="0.14"/>
 <text x="50.86" y="401" font-family="InterGlass, -apple-system, BlinkMacSystemFont, &apos;SF Pro Text&apos;, &apos;Segoe UI&apos;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="0.1" text-anchor="middle" fill="#78716C" data-in="p2">Sun</text>
 <path d="M87.57 379V338.99Q87.57 331.99 94.57 331.99H106.57Q113.57 331.99 113.57 338.99V379Q113.57 381 111.57 381H89.57Q87.57 381 87.57 379Z" fill="#1C1917" fill-opacity="0.14"/>
 <text x="100.57" y="401" font-family="InterGlass, -apple-system, BlinkMacSystemFont, &apos;SF Pro Text&apos;, &apos;Segoe UI&apos;, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="0.1" text-anchor="middle" fill="#78716C" data-in="p2">Mon</text>
