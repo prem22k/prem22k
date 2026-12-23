@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T03:49:49.506Z",
+  "generatedAt": "2026-12-23T12:47:39.079Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -9,7 +9,7 @@
     "blog": "https://premsai.dev/",
     "hireable": true,
     "createdAt": "2024-03-28T07:46:18Z",
-    "accountAgeDays": 999
+    "accountAgeDays": 1000
   },
   "overview": {
     "publicRepos": 42,
@@ -18,16 +18,16 @@
     "totalForks": 1,
     "followers": 45,
     "following": 22,
-    "totalSizeKb": 302774
+    "totalSizeKb": 304714
   },
   "contributions": {
     "currentYear": 2026,
-    "yearContributions": 7723,
-    "last12MonthsContributions": 7849,
+    "yearContributions": 7785,
+    "last12MonthsContributions": 7911,
     "yearlyTotals": {
       "2024": 276,
       "2025": 1445,
-      "2026": 7723
+      "2026": 7785
     },
     "calendar": [
       {
@@ -1862,74 +1862,74 @@
       },
       {
         "date": "2026-12-22",
-        "count": 32,
+        "count": 34,
         "level": 1
       },
       {
         "date": "2026-12-23",
-        "count": 0,
-        "level": 0
+        "count": 60,
+        "level": 1
       }
     ]
   },
   "codebase": {
-    "totalBytes": 9759932,
-    "estimatedLines": 243998,
+    "totalBytes": 10921100,
+    "estimatedLines": 273028,
     "languagesCount": 12,
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 6258035,
+        "bytes": 7244516,
         "repos": 14,
-        "percentage": 64.1
+        "percentage": 66.3
       },
       {
         "name": "JavaScript",
-        "bytes": 2018863,
+        "bytes": 2050749,
         "repos": 24,
-        "percentage": 20.7
+        "percentage": 18.8
       },
       {
         "name": "Python",
-        "bytes": 461915,
+        "bytes": 488889,
         "repos": 6,
-        "percentage": 4.7
+        "percentage": 4.5
       },
       {
         "name": "CSS",
-        "bytes": 281519,
+        "bytes": 285536,
         "repos": 22,
-        "percentage": 2.9
+        "percentage": 2.6
       },
       {
         "name": "PLpgSQL",
-        "bytes": 247291,
+        "bytes": 253372,
         "repos": 1,
-        "percentage": 2.5
+        "percentage": 2.3
       },
       {
         "name": "Java",
-        "bytes": 182637,
+        "bytes": 241959,
         "repos": 2,
-        "percentage": 1.9
+        "percentage": 2.2
       },
       {
         "name": "C++",
-        "bytes": 139818,
+        "bytes": 186225,
         "repos": 1,
-        "percentage": 1.4
+        "percentage": 1.7
       },
       {
         "name": "HTML",
         "bytes": 92599,
         "repos": 18,
-        "percentage": 0.9
+        "percentage": 0.8
       },
       {
         "name": "Shell",
         "bytes": 67177,
         "repos": 5,
-        "percentage": 0.7
+        "percentage": 0.6
       },
       {
         "name": "PowerShell",
@@ -1952,8 +1952,28 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2026-12-23T03:49:49.506Z",
+    "fetchedAt": "2026-12-23T12:47:39.079Z",
     "events": [
+      {
+        "date": "23 DEC",
+        "rawDate": "2026-12-23T12:44:43Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "mahayuddh",
+        "repoFullName": "prem22k/mahayuddh",
+        "repoUrl": "https://github.com/prem22k/mahayuddh",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "23 DEC",
+        "rawDate": "2026-12-23T06:23:47Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "ServX",
+        "repoFullName": "Servx-lab/ServX",
+        "repoUrl": "https://github.com/Servx-lab/ServX",
+        "context": "Pull request activity"
+      },
       {
         "date": "18 DEC",
         "rawDate": "2026-12-18T17:10:18Z",
@@ -1992,26 +2012,6 @@
         "repository": "capacitor-plugins",
         "repoFullName": "ionic-team/capacitor-plugins",
         "repoUrl": "https://github.com/ionic-team/capacitor-plugins",
-        "context": "Pull request activity"
-      },
-      {
-        "date": "13 DEC",
-        "rawDate": "2026-12-13T06:00:09Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "qBittorrent",
-        "repoFullName": "qbittorrent/qBittorrent",
-        "repoUrl": "https://github.com/qbittorrent/qBittorrent",
-        "context": "Pull request activity"
-      },
-      {
-        "date": "30 NOV",
-        "rawDate": "2026-11-30T13:58:07Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "macos",
-        "repoFullName": "Engine-NEXUS/macos",
-        "repoUrl": "https://github.com/Engine-NEXUS/macos",
         "context": "Pull request activity"
       }
     ]
