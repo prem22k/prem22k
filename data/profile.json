@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T12:00:37.663Z",
+  "generatedAt": "2026-12-26T21:09:12.164Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -18,16 +18,16 @@
     "totalForks": 1,
     "followers": 45,
     "following": 22,
-    "totalSizeKb": 305810
+    "totalSizeKb": 310110
   },
   "contributions": {
     "currentYear": 2026,
-    "yearContributions": 7888,
-    "last12MonthsContributions": 8014,
+    "yearContributions": 8008,
+    "last12MonthsContributions": 8097,
     "yearlyTotals": {
       "2024": 276,
       "2025": 1445,
-      "2026": 7888
+      "2026": 8008
     },
     "calendar": [
       {
@@ -1882,63 +1882,63 @@
       },
       {
         "date": "2026-12-26",
-        "count": 10,
-        "level": 1
+        "count": 93,
+        "level": 2
       }
     ]
   },
   "codebase": {
-    "totalBytes": 10869004,
-    "estimatedLines": 271725,
+    "totalBytes": 11770321,
+    "estimatedLines": 294258,
     "languagesCount": 12,
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 7203248,
+        "bytes": 7831939,
         "repos": 14,
-        "percentage": 66.3
+        "percentage": 66.5
       },
       {
         "name": "JavaScript",
-        "bytes": 2052573,
+        "bytes": 2261573,
         "repos": 24,
-        "percentage": 18.9
+        "percentage": 19.2
       },
       {
         "name": "Python",
         "bytes": 488889,
         "repos": 6,
-        "percentage": 4.5
+        "percentage": 4.2
       },
       {
         "name": "CSS",
-        "bytes": 272884,
+        "bytes": 306114,
         "repos": 22,
-        "percentage": 2.5
+        "percentage": 2.6
       },
       {
         "name": "PLpgSQL",
-        "bytes": 253372,
+        "bytes": 283768,
         "repos": 1,
-        "percentage": 2.3
+        "percentage": 2.4
       },
       {
         "name": "Java",
         "bytes": 241959,
         "repos": 2,
-        "percentage": 2.2
+        "percentage": 2.1
       },
       {
         "name": "C++",
         "bytes": 186225,
         "repos": 1,
-        "percentage": 1.7
+        "percentage": 1.6
       },
       {
         "name": "HTML",
         "bytes": 92599,
         "repos": 18,
-        "percentage": 0.9
+        "percentage": 0.8
       },
       {
         "name": "Shell",
@@ -1967,11 +1967,11 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2026-12-26T12:00:37.663Z",
+    "fetchedAt": "2026-12-26T21:09:12.164Z",
     "events": [
       {
         "date": "26 DEC",
-        "rawDate": "2026-12-26T11:50:54Z",
+        "rawDate": "2026-12-26T21:07:38Z",
         "type": "PullRequestEvent",
         "event": "merged PR",
         "repository": "mahayuddh",
