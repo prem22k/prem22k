@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T03:36:20.807Z",
+  "generatedAt": "2026-12-26T12:00:37.663Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -9,7 +9,7 @@
     "blog": "https://premsai.dev/",
     "hireable": true,
     "createdAt": "2024-03-28T07:46:18Z",
-    "accountAgeDays": 1002
+    "accountAgeDays": 1003
   },
   "overview": {
     "publicRepos": 42,
@@ -18,16 +18,16 @@
     "totalForks": 1,
     "followers": 45,
     "following": 22,
-    "totalSizeKb": 305747
+    "totalSizeKb": 305810
   },
   "contributions": {
     "currentYear": 2026,
-    "yearContributions": 7881,
-    "last12MonthsContributions": 8007,
+    "yearContributions": 7888,
+    "last12MonthsContributions": 8014,
     "yearlyTotals": {
       "2024": 276,
       "2025": 1445,
-      "2026": 7881
+      "2026": 7888
     },
     "calendar": [
       {
@@ -1882,7 +1882,7 @@
       },
       {
         "date": "2026-12-26",
-        "count": 3,
+        "count": 10,
         "level": 1
       }
     ]
@@ -1967,8 +1967,18 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2026-12-26T03:36:20.807Z",
+    "fetchedAt": "2026-12-26T12:00:37.663Z",
     "events": [
+      {
+        "date": "26 DEC",
+        "rawDate": "2026-12-26T11:50:54Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "mahayuddh",
+        "repoFullName": "prem22k/mahayuddh",
+        "repoUrl": "https://github.com/prem22k/mahayuddh",
+        "context": "Pull request activity"
+      },
       {
         "date": "24 DEC",
         "rawDate": "2026-12-24T10:10:57Z",
@@ -2018,16 +2028,6 @@
         "repoFullName": "Servx-lab/ServX",
         "repoUrl": "https://github.com/Servx-lab/ServX",
         "context": "Add a command menu and Transitions.dev motion for menus and toasts"
-      },
-      {
-        "date": "16 DEC",
-        "rawDate": "2026-12-16T18:40:09Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "ServX",
-        "repoFullName": "Servx-lab/ServX",
-        "repoUrl": "https://github.com/Servx-lab/ServX",
-        "context": "Pull request activity"
       }
     ]
   },
