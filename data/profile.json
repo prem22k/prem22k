@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T12:15:00.452Z",
+  "generatedAt": "2026-12-27T21:38:22.864Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -18,16 +18,16 @@
     "totalForks": 1,
     "followers": 45,
     "following": 22,
-    "totalSizeKb": 308768
+    "totalSizeKb": 308932
   },
   "contributions": {
     "currentYear": 2026,
-    "yearContributions": 8089,
-    "last12MonthsContributions": 8215,
+    "yearContributions": 8215,
+    "last12MonthsContributions": 8293,
     "yearlyTotals": {
       "2024": 276,
       "2025": 1445,
-      "2026": 8089
+      "2026": 8215
     },
     "calendar": [
       {
@@ -1852,8 +1852,8 @@
       },
       {
         "date": "2026-12-27",
-        "count": 115,
-        "level": 2
+        "count": 193,
+        "level": 3
       }
     ]
   },
@@ -1937,27 +1937,27 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2026-12-27T12:15:00.452Z",
+    "fetchedAt": "2026-12-27T21:38:22.864Z",
     "events": [
       {
         "date": "27 DEC",
-        "rawDate": "2026-12-27T09:45:04Z",
+        "rawDate": "2026-12-27T06:25:38Z",
         "type": "PushEvent",
-        "event": "merged PR",
+        "event": "pushed",
         "repository": "mahayuddh",
         "repoFullName": "prem22k/mahayuddh",
         "repoUrl": "https://github.com/prem22k/mahayuddh",
-        "context": "A way on for people who don't use LeetCode"
+        "context": "Merge branch 'main' into fix/posthog-place"
       },
       {
         "date": "26 DEC",
-        "rawDate": "2026-12-26T18:19:51Z",
+        "rawDate": "2026-12-26T20:08:37Z",
         "type": "PushEvent",
-        "event": "merged PR",
+        "event": "pushed",
         "repository": "mahayuddh",
         "repoFullName": "prem22k/mahayuddh",
         "repoUrl": "https://github.com/prem22k/mahayuddh",
-        "context": "See where people stop, in PostHog"
+        "context": "Share the picked card together with a ready caption"
       }
     ]
   },
