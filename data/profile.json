@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T03:04:53.574Z",
+  "generatedAt": "2026-12-27T12:15:00.452Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -9,7 +9,7 @@
     "blog": "https://premsai.dev/",
     "hireable": true,
     "createdAt": "2024-03-28T07:46:18Z",
-    "accountAgeDays": 1003
+    "accountAgeDays": 1004
   },
   "overview": {
     "publicRepos": 42,
@@ -18,16 +18,16 @@
     "totalForks": 1,
     "followers": 45,
     "following": 22,
-    "totalSizeKb": 310488
+    "totalSizeKb": 308768
   },
   "contributions": {
     "currentYear": 2026,
-    "yearContributions": 8021,
-    "last12MonthsContributions": 8147,
+    "yearContributions": 8089,
+    "last12MonthsContributions": 8215,
     "yearlyTotals": {
       "2024": 276,
       "2025": 1445,
-      "2026": 8021
+      "2026": 8089
     },
     "calendar": [
       {
@@ -1847,32 +1847,32 @@
       },
       {
         "date": "2026-12-26",
-        "count": 94,
+        "count": 96,
         "level": 2
       },
       {
         "date": "2026-12-27",
-        "count": 49,
-        "level": 1
+        "count": 115,
+        "level": 2
       }
     ]
   },
   "codebase": {
-    "totalBytes": 11864683,
-    "estimatedLines": 296617,
+    "totalBytes": 11978581,
+    "estimatedLines": 299465,
     "languagesCount": 12,
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 7875073,
+        "bytes": 7928127,
         "repos": 14,
-        "percentage": 66.4
+        "percentage": 66.2
       },
       {
         "name": "JavaScript",
-        "bytes": 2284713,
+        "bytes": 2327214,
         "repos": 24,
-        "percentage": 19.3
+        "percentage": 19.4
       },
       {
         "name": "Python",
@@ -1882,13 +1882,13 @@
       },
       {
         "name": "PLpgSQL",
-        "bytes": 311507,
+        "bytes": 328749,
         "repos": 1,
-        "percentage": 2.6
+        "percentage": 2.7
       },
       {
         "name": "CSS",
-        "bytes": 306463,
+        "bytes": 307564,
         "repos": 22,
         "percentage": 2.6
       },
@@ -1937,47 +1937,27 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2026-12-27T03:04:53.575Z",
+    "fetchedAt": "2026-12-27T12:15:00.452Z",
     "events": [
       {
+        "date": "27 DEC",
+        "rawDate": "2026-12-27T09:45:04Z",
+        "type": "PushEvent",
+        "event": "merged PR",
+        "repository": "mahayuddh",
+        "repoFullName": "prem22k/mahayuddh",
+        "repoUrl": "https://github.com/prem22k/mahayuddh",
+        "context": "A way on for people who don't use LeetCode"
+      },
+      {
         "date": "26 DEC",
-        "rawDate": "2026-12-26T12:58:58Z",
+        "rawDate": "2026-12-26T18:19:51Z",
         "type": "PushEvent",
         "event": "merged PR",
         "repository": "mahayuddh",
         "repoFullName": "prem22k/mahayuddh",
         "repoUrl": "https://github.com/prem22k/mahayuddh",
-        "context": "Small exercises under every coding lesson"
-      },
-      {
-        "date": "24 DEC",
-        "rawDate": "2026-12-24T10:10:57Z",
-        "type": "PushEvent",
-        "event": "pushed",
-        "repository": "qBittorrent",
-        "repoFullName": "prem22k/qBittorrent",
-        "repoUrl": "https://github.com/prem22k/qBittorrent",
-        "context": "Close search tab with Cmd+W on macOS"
-      },
-      {
-        "date": "23 DEC",
-        "rawDate": "2026-12-23T09:04:27Z",
-        "type": "PushEvent",
-        "event": "pushed",
-        "repository": "mahayuddh",
-        "repoFullName": "prem22k/mahayuddh",
-        "repoUrl": "https://github.com/prem22k/mahayuddh",
-        "context": "Include lesson progress, outside solves, lists and discussions"
-      },
-      {
-        "date": "23 DEC",
-        "rawDate": "2026-12-23T06:23:49Z",
-        "type": "PushEvent",
-        "event": "merged PR",
-        "repository": "ServX",
-        "repoFullName": "Servx-lab/ServX",
-        "repoUrl": "https://github.com/Servx-lab/ServX",
-        "context": "Keep landing S-03 code and captions readable at every width"
+        "context": "See where people stop, in PostHog"
       }
     ]
   },
