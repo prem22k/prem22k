@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T03:38:53.267Z",
+  "generatedAt": "2026-12-28T14:57:41.491Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -9,25 +9,25 @@
     "blog": "https://premsai.dev/",
     "hireable": true,
     "createdAt": "2024-03-28T07:46:18Z",
-    "accountAgeDays": 1004
+    "accountAgeDays": 1005
   },
   "overview": {
-    "publicRepos": 42,
+    "publicRepos": 62,
     "authoredRepos": 28,
     "totalStars": 56,
     "totalForks": 1,
     "followers": 45,
     "following": 22,
-    "totalSizeKb": 309036
+    "totalSizeKb": 309157
   },
   "contributions": {
     "currentYear": 2026,
-    "yearContributions": 8222,
-    "last12MonthsContributions": 8242,
+    "yearContributions": 8277,
+    "last12MonthsContributions": 8297,
     "yearlyTotals": {
       "2024": 276,
       "2025": 1445,
-      "2026": 8222
+      "2026": 8277
     },
     "calendar": [
       {
@@ -1837,7 +1837,7 @@
       },
       {
         "date": "2026-12-24",
-        "count": 67,
+        "count": 66,
         "level": 1
       },
       {
@@ -1857,8 +1857,8 @@
       },
       {
         "date": "2026-12-28",
-        "count": 54,
-        "level": 1
+        "count": 110,
+        "level": 2
       }
     ]
   },
@@ -1942,27 +1942,67 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2026-12-28T03:38:53.267Z",
+    "fetchedAt": "2026-12-28T14:57:41.491Z",
     "events": [
       {
-        "date": "27 DEC",
-        "rawDate": "2026-12-27T06:25:38Z",
-        "type": "PushEvent",
-        "event": "pushed",
-        "repository": "mahayuddh",
-        "repoFullName": "prem22k/mahayuddh",
-        "repoUrl": "https://github.com/prem22k/mahayuddh",
-        "context": "Merge branch 'main' into fix/posthog-place"
-      },
-      {
-        "date": "26 DEC",
-        "rawDate": "2026-12-26T13:43:49Z",
-        "type": "PushEvent",
+        "date": "28 DEC",
+        "rawDate": "2026-12-28T14:55:58Z",
+        "type": "PullRequestEvent",
         "event": "merged PR",
         "repository": "mahayuddh",
         "repoFullName": "prem22k/mahayuddh",
         "repoUrl": "https://github.com/prem22k/mahayuddh",
-        "context": "The year as a school notebook"
+        "context": "Pull request activity"
+      },
+      {
+        "date": "28 DEC",
+        "rawDate": "2026-12-28T14:20:08Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "solid-primitives",
+        "repoFullName": "solidjs-community/solid-primitives",
+        "repoUrl": "https://github.com/solidjs-community/solid-primitives",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "28 DEC",
+        "rawDate": "2026-12-28T14:07:59Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "tailwind-variants",
+        "repoFullName": "heroui-inc/tailwind-variants",
+        "repoUrl": "https://github.com/heroui-inc/tailwind-variants",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "28 DEC",
+        "rawDate": "2026-12-28T13:39:01Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "language-tools",
+        "repoFullName": "vuejs/language-tools",
+        "repoUrl": "https://github.com/vuejs/language-tools",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "28 DEC",
+        "rawDate": "2026-12-28T13:31:04Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "ark",
+        "repoFullName": "chakra-ui/ark",
+        "repoUrl": "https://github.com/chakra-ui/ark",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "28 DEC",
+        "rawDate": "2026-12-28T13:25:02Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "panda",
+        "repoFullName": "chakra-ui/panda",
+        "repoUrl": "https://github.com/chakra-ui/panda",
+        "context": "Pull request activity"
       }
     ]
   },
