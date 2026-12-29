@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T14:57:41.491Z",
+  "generatedAt": "2026-12-29T01:19:27.764Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -18,16 +18,16 @@
     "totalForks": 1,
     "followers": 45,
     "following": 22,
-    "totalSizeKb": 309157
+    "totalSizeKb": 309872
   },
   "contributions": {
     "currentYear": 2026,
-    "yearContributions": 8277,
-    "last12MonthsContributions": 8297,
+    "yearContributions": 8342,
+    "last12MonthsContributions": 8362,
     "yearlyTotals": {
       "2024": 276,
       "2025": 1445,
-      "2026": 8277
+      "2026": 8342
     },
     "calendar": [
       {
@@ -1857,25 +1857,30 @@
       },
       {
         "date": "2026-12-28",
-        "count": 110,
-        "level": 2
+        "count": 160,
+        "level": 3
+      },
+      {
+        "date": "2026-12-29",
+        "count": 15,
+        "level": 1
       }
     ]
   },
   "codebase": {
-    "totalBytes": 11978581,
-    "estimatedLines": 299465,
+    "totalBytes": 12132727,
+    "estimatedLines": 303318,
     "languagesCount": 12,
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 7928127,
+        "bytes": 8049514,
         "repos": 14,
-        "percentage": 66.2
+        "percentage": 66.3
       },
       {
         "name": "JavaScript",
-        "bytes": 2327214,
+        "bytes": 2356818,
         "repos": 24,
         "percentage": 19.4
       },
@@ -1883,7 +1888,7 @@
         "name": "Python",
         "bytes": 488889,
         "repos": 6,
-        "percentage": 4.1
+        "percentage": 4
       },
       {
         "name": "PLpgSQL",
@@ -1893,7 +1898,7 @@
       },
       {
         "name": "CSS",
-        "bytes": 307564,
+        "bytes": 310719,
         "repos": 22,
         "percentage": 2.6
       },
@@ -1907,7 +1912,7 @@
         "name": "C++",
         "bytes": 186225,
         "repos": 1,
-        "percentage": 1.6
+        "percentage": 1.5
       },
       {
         "name": "HTML",
@@ -1942,16 +1947,56 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2026-12-28T14:57:41.491Z",
+    "fetchedAt": "2026-12-29T01:19:27.764Z",
     "events": [
       {
         "date": "28 DEC",
-        "rawDate": "2026-12-28T14:55:58Z",
+        "rawDate": "2026-12-28T21:39:32Z",
         "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "postgres",
+        "repoFullName": "porsager/postgres",
+        "repoUrl": "https://github.com/porsager/postgres",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "28 DEC",
+        "rawDate": "2026-12-28T21:05:49Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "Inquirer.js",
+        "repoFullName": "SBoudrias/Inquirer.js",
+        "repoUrl": "https://github.com/SBoudrias/Inquirer.js",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "28 DEC",
+        "rawDate": "2026-12-28T20:54:09Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "threlte",
+        "repoFullName": "threlte/threlte",
+        "repoUrl": "https://github.com/threlte/threlte",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "28 DEC",
+        "rawDate": "2026-12-28T18:32:09Z",
+        "type": "PushEvent",
         "event": "merged PR",
         "repository": "mahayuddh",
         "repoFullName": "prem22k/mahayuddh",
         "repoUrl": "https://github.com/prem22k/mahayuddh",
+        "context": "Say whether an account exists while they type"
+      },
+      {
+        "date": "28 DEC",
+        "rawDate": "2026-12-28T17:24:42Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "formatjs",
+        "repoFullName": "formatjs/formatjs",
+        "repoUrl": "https://github.com/formatjs/formatjs",
         "context": "Pull request activity"
       },
       {
@@ -1962,46 +2007,6 @@
         "repository": "solid-primitives",
         "repoFullName": "solidjs-community/solid-primitives",
         "repoUrl": "https://github.com/solidjs-community/solid-primitives",
-        "context": "Pull request activity"
-      },
-      {
-        "date": "28 DEC",
-        "rawDate": "2026-12-28T14:07:59Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "tailwind-variants",
-        "repoFullName": "heroui-inc/tailwind-variants",
-        "repoUrl": "https://github.com/heroui-inc/tailwind-variants",
-        "context": "Pull request activity"
-      },
-      {
-        "date": "28 DEC",
-        "rawDate": "2026-12-28T13:39:01Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "language-tools",
-        "repoFullName": "vuejs/language-tools",
-        "repoUrl": "https://github.com/vuejs/language-tools",
-        "context": "Pull request activity"
-      },
-      {
-        "date": "28 DEC",
-        "rawDate": "2026-12-28T13:31:04Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "ark",
-        "repoFullName": "chakra-ui/ark",
-        "repoUrl": "https://github.com/chakra-ui/ark",
-        "context": "Pull request activity"
-      },
-      {
-        "date": "28 DEC",
-        "rawDate": "2026-12-28T13:25:02Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "panda",
-        "repoFullName": "chakra-ui/panda",
-        "repoUrl": "https://github.com/chakra-ui/panda",
         "context": "Pull request activity"
       }
     ]
