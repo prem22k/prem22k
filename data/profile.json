@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T01:19:27.764Z",
+  "generatedAt": "2026-12-29T14:06:08.564Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -9,7 +9,7 @@
     "blog": "https://premsai.dev/",
     "hireable": true,
     "createdAt": "2024-03-28T07:46:18Z",
-    "accountAgeDays": 1005
+    "accountAgeDays": 1006
   },
   "overview": {
     "publicRepos": 62,
@@ -18,16 +18,16 @@
     "totalForks": 1,
     "followers": 45,
     "following": 22,
-    "totalSizeKb": 309872
+    "totalSizeKb": 310232
   },
   "contributions": {
     "currentYear": 2026,
-    "yearContributions": 8342,
-    "last12MonthsContributions": 8362,
+    "yearContributions": 8372,
+    "last12MonthsContributions": 8392,
     "yearlyTotals": {
       "2024": 276,
       "2025": 1445,
-      "2026": 8342
+      "2026": 8372
     },
     "calendar": [
       {
@@ -1862,27 +1862,27 @@
       },
       {
         "date": "2026-12-29",
-        "count": 15,
+        "count": 45,
         "level": 1
       }
     ]
   },
   "codebase": {
-    "totalBytes": 12132727,
-    "estimatedLines": 303318,
+    "totalBytes": 12158852,
+    "estimatedLines": 303971,
     "languagesCount": 12,
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 8049514,
+        "bytes": 8056591,
         "repos": 14,
         "percentage": 66.3
       },
       {
         "name": "JavaScript",
-        "bytes": 2356818,
+        "bytes": 2367716,
         "repos": 24,
-        "percentage": 19.4
+        "percentage": 19.5
       },
       {
         "name": "Python",
@@ -1892,9 +1892,9 @@
       },
       {
         "name": "PLpgSQL",
-        "bytes": 328749,
+        "bytes": 336899,
         "repos": 1,
-        "percentage": 2.7
+        "percentage": 2.8
       },
       {
         "name": "CSS",
@@ -1947,66 +1947,66 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2026-12-29T01:19:27.764Z",
+    "fetchedAt": "2026-12-29T14:06:08.564Z",
     "events": [
       {
-        "date": "28 DEC",
-        "rawDate": "2026-12-28T21:39:32Z",
+        "date": "29 DEC",
+        "rawDate": "2026-12-29T13:31:47Z",
         "type": "PullRequestEvent",
         "event": "merged PR",
-        "repository": "postgres",
-        "repoFullName": "porsager/postgres",
-        "repoUrl": "https://github.com/porsager/postgres",
+        "repository": "Adviser-CLI",
+        "repoFullName": "prem22k/adviser-cli-tool",
+        "repoUrl": "https://github.com/prem22k/adviser-cli-tool",
         "context": "Pull request activity"
       },
       {
-        "date": "28 DEC",
-        "rawDate": "2026-12-28T21:05:49Z",
+        "date": "29 DEC",
+        "rawDate": "2026-12-29T13:31:18Z",
         "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "Inquirer.js",
-        "repoFullName": "SBoudrias/Inquirer.js",
-        "repoUrl": "https://github.com/SBoudrias/Inquirer.js",
-        "context": "Pull request activity"
-      },
-      {
-        "date": "28 DEC",
-        "rawDate": "2026-12-28T20:54:09Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "threlte",
-        "repoFullName": "threlte/threlte",
-        "repoUrl": "https://github.com/threlte/threlte",
-        "context": "Pull request activity"
-      },
-      {
-        "date": "28 DEC",
-        "rawDate": "2026-12-28T18:32:09Z",
-        "type": "PushEvent",
         "event": "merged PR",
         "repository": "mahayuddh",
         "repoFullName": "prem22k/mahayuddh",
         "repoUrl": "https://github.com/prem22k/mahayuddh",
-        "context": "Say whether an account exists while they type"
-      },
-      {
-        "date": "28 DEC",
-        "rawDate": "2026-12-28T17:24:42Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "formatjs",
-        "repoFullName": "formatjs/formatjs",
-        "repoUrl": "https://github.com/formatjs/formatjs",
         "context": "Pull request activity"
       },
       {
-        "date": "28 DEC",
-        "rawDate": "2026-12-28T14:20:08Z",
+        "date": "29 DEC",
+        "rawDate": "2026-12-29T13:30:57Z",
         "type": "PullRequestEvent",
         "event": "merged PR",
-        "repository": "solid-primitives",
-        "repoFullName": "solidjs-community/solid-primitives",
-        "repoUrl": "https://github.com/solidjs-community/solid-primitives",
+        "repository": "linux",
+        "repoFullName": "Engine-NEXUS/linux",
+        "repoUrl": "https://github.com/Engine-NEXUS/linux",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "29 DEC",
+        "rawDate": "2026-12-29T13:30:09Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "ps_arcade",
+        "repoFullName": "prem22k/ps_arcade",
+        "repoUrl": "https://github.com/prem22k/ps_arcade",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "29 DEC",
+        "rawDate": "2026-12-29T13:29:14Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "ServX",
+        "repoFullName": "Servx-lab/ServX",
+        "repoUrl": "https://github.com/Servx-lab/ServX",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "29 DEC",
+        "rawDate": "2026-12-29T13:29:10Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "Attack-Paths",
+        "repoFullName": "Servx-lab/Attack-Paths",
+        "repoUrl": "https://github.com/Servx-lab/Attack-Paths",
         "context": "Pull request activity"
       }
     ]
