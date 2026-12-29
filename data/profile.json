@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T14:06:08.564Z",
+  "generatedAt": "2026-12-29T22:54:41.596Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -18,16 +18,16 @@
     "totalForks": 1,
     "followers": 45,
     "following": 22,
-    "totalSizeKb": 310232
+    "totalSizeKb": 310512
   },
   "contributions": {
     "currentYear": 2026,
-    "yearContributions": 8372,
-    "last12MonthsContributions": 8392,
+    "yearContributions": 8396,
+    "last12MonthsContributions": 8416,
     "yearlyTotals": {
       "2024": 276,
       "2025": 1445,
-      "2026": 8372
+      "2026": 8396
     },
     "calendar": [
       {
@@ -1862,21 +1862,21 @@
       },
       {
         "date": "2026-12-29",
-        "count": 45,
-        "level": 1
+        "count": 69,
+        "level": 2
       }
     ]
   },
   "codebase": {
-    "totalBytes": 12158852,
-    "estimatedLines": 303971,
+    "totalBytes": 12145501,
+    "estimatedLines": 303638,
     "languagesCount": 12,
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 8056591,
+        "bytes": 8043095,
         "repos": 14,
-        "percentage": 66.3
+        "percentage": 66.2
       },
       {
         "name": "JavaScript",
@@ -1916,7 +1916,7 @@
       },
       {
         "name": "HTML",
-        "bytes": 92599,
+        "bytes": 92744,
         "repos": 18,
         "percentage": 0.8
       },
@@ -1947,11 +1947,41 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2026-12-29T14:06:08.564Z",
+    "fetchedAt": "2026-12-29T22:54:41.596Z",
     "events": [
       {
         "date": "29 DEC",
-        "rawDate": "2026-12-29T13:31:47Z",
+        "rawDate": "2026-12-29T17:06:12Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "solid-primitives",
+        "repoFullName": "solidjs-community/solid-primitives",
+        "repoUrl": "https://github.com/solidjs-community/solid-primitives",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "29 DEC",
+        "rawDate": "2026-12-29T15:40:53Z",
+        "type": "PushEvent",
+        "event": "pushed",
+        "repository": "react",
+        "repoFullName": "prem22k/react",
+        "repoUrl": "https://github.com/prem22k/react",
+        "context": "Prevent double loading spinners in Form component"
+      },
+      {
+        "date": "29 DEC",
+        "rawDate": "2026-12-29T14:52:11Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "wealth-folio",
+        "repoFullName": "prem22k/wealth-folio",
+        "repoUrl": "https://github.com/prem22k/wealth-folio",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "29 DEC",
+        "rawDate": "2026-12-29T14:25:22Z",
         "type": "PullRequestEvent",
         "event": "merged PR",
         "repository": "Adviser-CLI",
@@ -1961,53 +1991,23 @@
       },
       {
         "date": "29 DEC",
-        "rawDate": "2026-12-29T13:31:18Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "mahayuddh",
-        "repoFullName": "prem22k/mahayuddh",
-        "repoUrl": "https://github.com/prem22k/mahayuddh",
-        "context": "Pull request activity"
-      },
-      {
-        "date": "29 DEC",
-        "rawDate": "2026-12-29T13:30:57Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "linux",
-        "repoFullName": "Engine-NEXUS/linux",
-        "repoUrl": "https://github.com/Engine-NEXUS/linux",
-        "context": "Pull request activity"
-      },
-      {
-        "date": "29 DEC",
-        "rawDate": "2026-12-29T13:30:09Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "ps_arcade",
-        "repoFullName": "prem22k/ps_arcade",
-        "repoUrl": "https://github.com/prem22k/ps_arcade",
-        "context": "Pull request activity"
-      },
-      {
-        "date": "29 DEC",
-        "rawDate": "2026-12-29T13:29:14Z",
-        "type": "PullRequestEvent",
+        "rawDate": "2026-12-29T14:25:21Z",
+        "type": "PushEvent",
         "event": "merged PR",
         "repository": "ServX",
         "repoFullName": "Servx-lab/ServX",
         "repoUrl": "https://github.com/Servx-lab/ServX",
-        "context": "Pull request activity"
+        "context": "Fix the README links to the docs repository and drop saved lint output"
       },
       {
         "date": "29 DEC",
-        "rawDate": "2026-12-29T13:29:10Z",
-        "type": "PullRequestEvent",
+        "rawDate": "2026-12-29T14:25:21Z",
+        "type": "PushEvent",
         "event": "merged PR",
-        "repository": "Attack-Paths",
-        "repoFullName": "Servx-lab/Attack-Paths",
-        "repoUrl": "https://github.com/Servx-lab/Attack-Paths",
-        "context": "Pull request activity"
+        "repository": "linux",
+        "repoFullName": "Engine-NEXUS/linux",
+        "repoUrl": "https://github.com/Engine-NEXUS/linux",
+        "context": "Stop deploying the shared Worker from here, and make the README about Linux"
       }
     ]
   },
