@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:12:06.420Z",
+  "generatedAt": "2026-12-31T13:35:15.776Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -12,22 +12,22 @@
     "accountAgeDays": 1008
   },
   "overview": {
-    "publicRepos": 62,
+    "publicRepos": 63,
     "authoredRepos": 28,
     "totalStars": 56,
     "totalForks": 1,
     "followers": 45,
     "following": 22,
-    "totalSizeKb": 308072
+    "totalSizeKb": 308138
   },
   "contributions": {
     "currentYear": 2026,
-    "yearContributions": 8427,
-    "last12MonthsContributions": 8447,
+    "yearContributions": 8481,
+    "last12MonthsContributions": 8501,
     "yearlyTotals": {
       "2024": 276,
       "2025": 1445,
-      "2026": 8427
+      "2026": 8481
     },
     "calendar": [
       {
@@ -1872,25 +1872,25 @@
       },
       {
         "date": "2026-12-31",
-        "count": 8,
+        "count": 62,
         "level": 1
       }
     ]
   },
   "codebase": {
-    "totalBytes": 12130864,
-    "estimatedLines": 303272,
+    "totalBytes": 12117459,
+    "estimatedLines": 302936,
     "languagesCount": 12,
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 8027939,
+        "bytes": 8014699,
         "repos": 14,
-        "percentage": 66.2
+        "percentage": 66.1
       },
       {
         "name": "JavaScript",
-        "bytes": 2368235,
+        "bytes": 2368070,
         "repos": 24,
         "percentage": 19.5
       },
@@ -1957,16 +1957,36 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2026-12-31T08:12:06.420Z",
+    "fetchedAt": "2026-12-31T13:35:15.776Z",
     "events": [
       {
         "date": "31 DEC",
-        "rawDate": "2026-12-31T02:16:11Z",
+        "rawDate": "2026-12-31T13:09:30Z",
         "type": "PullRequestEvent",
-        "event": "merged PR",
+        "event": "opened PR",
+        "repository": "eslint-plugin-vue",
+        "repoFullName": "vuejs/eslint-plugin-vue",
+        "repoUrl": "https://github.com/vuejs/eslint-plugin-vue",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "31 DEC",
+        "rawDate": "2026-12-31T13:09:06Z",
+        "type": "PullRequestEvent",
+        "event": "opened PR",
         "repository": "solid-primitives",
         "repoFullName": "solidjs-community/solid-primitives",
         "repoUrl": "https://github.com/solidjs-community/solid-primitives",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "31 DEC",
+        "rawDate": "2026-12-31T11:55:23Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "middleware",
+        "repoFullName": "honojs/middleware",
+        "repoUrl": "https://github.com/honojs/middleware",
         "context": "Pull request activity"
       },
       {
@@ -1998,41 +2018,21 @@
         "repoFullName": "prem22k/react",
         "repoUrl": "https://github.com/prem22k/react",
         "context": "Prevent double loading spinners in Form component"
-      },
-      {
-        "date": "29 DEC",
-        "rawDate": "2026-12-29T14:52:13Z",
-        "type": "PushEvent",
-        "event": "merged PR",
-        "repository": "wealth-folio",
-        "repoFullName": "prem22k/wealth-folio",
-        "repoUrl": "https://github.com/prem22k/wealth-folio",
-        "context": "Remove false security claims from the login page"
-      },
-      {
-        "date": "29 DEC",
-        "rawDate": "2026-12-29T14:25:23Z",
-        "type": "PushEvent",
-        "event": "merged PR",
-        "repository": "Adviser-CLI",
-        "repoFullName": "prem22k/adviser-cli-tool",
-        "repoUrl": "https://github.com/prem22k/adviser-cli-tool",
-        "context": "Say when text leaves the machine"
       }
     ]
   },
   "openSource": {
-    "fetchedAt": "2026-12-31T08:12:06.420Z",
-    "mergedPrs": 11,
+    "fetchedAt": "2026-12-31T13:35:15.775Z",
+    "mergedPrs": 12,
     "projects": [
       {
         "repo": "SBoudrias/Inquirer.js",
-        "stars": 21652,
+        "stars": 21654,
         "prs": 1
       },
       {
         "repo": "formatjs/formatjs",
-        "stars": 14776,
+        "stars": 14777,
         "prs": 2
       },
       {
@@ -2052,7 +2052,7 @@
       },
       {
         "repo": "threlte/threlte",
-        "stars": 3383,
+        "stars": 3382,
         "prs": 1
       },
       {
@@ -2066,26 +2066,31 @@
         "prs": 2
       },
       {
+        "repo": "honojs/middleware",
+        "stars": 1017,
+        "prs": 1
+      },
+      {
         "repo": "un-ts/eslint-plugin-import-x",
         "stars": 790,
         "prs": 1
       }
     ],
     "latest": {
-      "repo": "solidjs-community/solid-primitives",
-      "title": "fix(cookies,storage): match special characters in cookie names literally",
-      "mergedAt": "2026-12-31T02:16:11Z"
+      "repo": "honojs/middleware",
+      "title": "fix(oauth-providers): throw when Discord rejects a refresh without an error field",
+      "mergedAt": "2026-12-31T11:55:23Z"
     },
-    "openPrs": 10,
+    "openPrs": 11,
     "inReview": [
       {
         "repo": "qbittorrent/qBittorrent",
-        "stars": 43305,
+        "stars": 43313,
         "prs": 1
       },
       {
         "repo": "downshift-js/downshift",
-        "stars": 12298,
+        "stars": 12299,
         "prs": 2
       },
       {
@@ -2100,12 +2105,17 @@
       },
       {
         "repo": "chakra-ui/ark",
-        "stars": 5524,
+        "stars": 5526,
         "prs": 2
       },
       {
-        "repo": "honojs/middleware",
-        "stars": 1017,
+        "repo": "vuejs/eslint-plugin-vue",
+        "stars": 4590,
+        "prs": 1
+      },
+      {
+        "repo": "solidjs-community/solid-primitives",
+        "stars": 1588,
         "prs": 1
       },
       {
