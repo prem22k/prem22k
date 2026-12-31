@@ -17,7 +17,6 @@ import { fileURLToPath } from 'node:url';
 import { renderHeroSVG } from './build-hero.ts';
 import { renderGitHubStatsSVG } from './build-github-stats.ts';
 import { renderProjectCardSVG, PROJECT_SLUGS } from './build-projects.ts';
-import { renderCodebaseSVG } from './build-codebase.ts';
 import { renderStackSVG } from './build-stack.ts';
 import { renderOpenSourceSVG } from './build-opensource.ts';
 import { renderSectionHeaderSVG } from './build-section.ts';
@@ -40,7 +39,6 @@ const GENERATORS = [
   { name: 'section-work', fn: (o) => renderSectionHeaderSVG({ ...o, id: 'work' }) },
   ...PROJECT_SLUGS.map((slug) => ({ name: `project-${slug}`, layouts: ['compact'], fn: ({ mode }) => renderProjectCardSVG({ slug, mode, data }) })),
   { name: 'opensource', fn: (o) => renderOpenSourceSVG({ ...o, data }) },
-  { name: 'codebase', fn: (o) => renderCodebaseSVG({ ...o, data }) },
   { name: 'stack', fn: (o) => renderStackSVG(o) },
   { name: 'journey', fn: (o) => renderJourneySVG(o) },
 ];

@@ -28,9 +28,9 @@ export interface HeroOptions {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const IDENTITY = {
-  eyebrow: 'Full-Stack Engineer',
+  eyebrow: 'Full-Stack Engineer at ElevateBox',
   name: 'Prem Sai Kota',
-  tagline: 'I build real-time, collaborative products and the tooling behind them.',
+  tagline: 'I build healthcare apps, WhatsApp tools and real-time products.',
   location: 'Hyderabad, IN',
 };
 

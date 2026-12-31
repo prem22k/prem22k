@@ -65,7 +65,6 @@ The README picks a variant with `<picture>` sources (`media="(max-width: 600px) 
 | `github-year` | `build-github-stats.ts` | contributions, calendar, overview, open-source totals |
 | `project-<slug>` | `build-projects.ts` | static facts + screenshots in `data/shots/`; my PR and commit counts are live (`openSource.authored`) |
 | `opensource` | `build-opensource.ts` | `openSource`: merged and open PRs in outside projects; logos in `data/logos/` |
-| `codebase` | `build-codebase.ts` | language bytes |
 | `stack` | `build-stack.ts` | static |
 | `section-work` | `build-section.ts` | project count |
 | `journey` | `build-journey.ts` | static experience and recognition |
@@ -78,7 +77,7 @@ Each card writes `<name>-{dark,light}.svg` and `<name>-compact-{dark,light}.svg`
 - Everything sits inside one `<div align="center">`. There is no plain markdown text, so nothing breaks the glass look.
 - Each card is a pair of `<picture>` elements on one line: a desktop one, whose `(max-width: 600px)` source points at the 0×0 `assets/blank.svg`, and a phone one, whose `(min-width: 601px)` source points at the blank. Theme queries are kept on their own sources because GitHub's `<themed-picture>` script rewrites any `media` containing `prefers-color-scheme` when a user forces a theme, and that would drop a combined width condition.
 - Links are images inside `<a href>`: the glass buttons, the project cards and the open source card (an ↗ marks the cards).
-- Order: intro, links, at a glance, selected work, open source, experience, toolbox, languages. There is no activity heatmap or event feed, because GitHub shows its own right below the README.
+- Order: intro, links, selected work, open source, at a glance, experience, toolbox. There is no activity heatmap or event feed, because GitHub shows its own right below the README.
 
 ## Open source card
 

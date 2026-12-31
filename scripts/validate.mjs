@@ -53,7 +53,6 @@ const COMPONENTS = [
   { name: 'project-nexus', budgetKb: 120, compactOnly: true },
   { name: 'project-servx', budgetKb: 120, compactOnly: true },
   { name: 'opensource', budgetKb: 120 },
-  { name: 'codebase', budgetKb: 80 },
   { name: 'stack', budgetKb: 80 },
   { name: 'journey', budgetKb: 80 },
 ];

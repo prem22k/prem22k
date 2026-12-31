@@ -5,7 +5,6 @@ import { GlassDoc, measure, ellipsize, wrap, escapeXml, fmt, WIDTH } from '../gl
 import { renderHeroSVG } from '../build-hero.ts';
 import { renderGitHubStatsSVG } from '../build-github-stats.ts';
 import { renderProjectCardSVG, PROJECT_SLUGS } from '../build-projects.ts';
-import { renderCodebaseSVG } from '../build-codebase.ts';
 import { renderStackSVG } from '../build-stack.ts';
 import { renderOpenSourceSVG, cleanTitle } from '../build-opensource.ts';
 import { groupByRepo, type OpenSourceData } from '../fetch-data.ts';
@@ -66,7 +65,6 @@ const builders: Array<[string, (o: { mode: 'dark' | 'light'; layout: 'wide' | 'c
   ['hero', (o) => renderHeroSVG(o)],
   ['github-year', (o) => renderGitHubStatsSVG(o)],
   ['opensource', (o) => renderOpenSourceSVG(o)],
-  ['codebase', (o) => renderCodebaseSVG(o)],
   ['stack', (o) => renderStackSVG(o)],
   ['section-work', (o) => renderSectionHeaderSVG({ ...o, id: 'work' })],
   ['journey', (o) => renderJourneySVG(o)],
