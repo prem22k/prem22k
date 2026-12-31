@@ -2021,5 +2021,109 @@
       }
     ]
   },
+  "openSource": {
+    "fetchedAt": "2026-12-31T06:58:37.501Z",
+    "mergedPrs": 11,
+    "projects": [
+      {
+        "repo": "SBoudrias/Inquirer.js",
+        "stars": 21652,
+        "prs": 1
+      },
+      {
+        "repo": "formatjs/formatjs",
+        "stars": 14776,
+        "prs": 2
+      },
+      {
+        "repo": "porsager/postgres",
+        "stars": 8787,
+        "prs": 1
+      },
+      {
+        "repo": "vuejs/language-tools",
+        "stars": 6783,
+        "prs": 1
+      },
+      {
+        "repo": "chakra-ui/zag",
+        "stars": 5334,
+        "prs": 1
+      },
+      {
+        "repo": "threlte/threlte",
+        "stars": 3383,
+        "prs": 1
+      },
+      {
+        "repo": "heroui-inc/tailwind-variants",
+        "stars": 3344,
+        "prs": 1
+      },
+      {
+        "repo": "solidjs-community/solid-primitives",
+        "stars": 1588,
+        "prs": 2
+      },
+      {
+        "repo": "un-ts/eslint-plugin-import-x",
+        "stars": 790,
+        "prs": 1
+      }
+    ],
+    "latest": {
+      "repo": "solidjs-community/solid-primitives",
+      "title": "fix(cookies,storage): match special characters in cookie names literally",
+      "mergedAt": "2026-12-31T02:16:11Z"
+    },
+    "openPrs": 10,
+    "inReview": [
+      {
+        "repo": "qbittorrent/qBittorrent",
+        "stars": 43304,
+        "prs": 1
+      },
+      {
+        "repo": "downshift-js/downshift",
+        "stars": 12298,
+        "prs": 2
+      },
+      {
+        "repo": "bombshell-dev/clack",
+        "stars": 8186,
+        "prs": 1
+      },
+      {
+        "repo": "chakra-ui/panda",
+        "stars": 6292,
+        "prs": 1
+      },
+      {
+        "repo": "chakra-ui/ark",
+        "stars": 5524,
+        "prs": 2
+      },
+      {
+        "repo": "honojs/middleware",
+        "stars": 1017,
+        "prs": 1
+      },
+      {
+        "repo": "ionic-team/capacitor-plugins",
+        "stars": 692,
+        "prs": 1
+      },
+      {
+        "repo": "formio/react",
+        "stars": 371,
+        "prs": 1
+      }
+    ],
+    "authored": {
+      "zyncPrs": 55,
+      "servxPrs": 16,
+      "nexusLinuxCommits": 206
+    }
+  },
   "manualData": {}
 }

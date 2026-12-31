@@ -16,7 +16,7 @@ The look takes Apple's material language (rounded glass surfaces, specular rims,
 | Secondary | `#A8A29E` | `#57534E` | `--color-text-secondary` |
 | Tertiary | `#78716C` | `#78716C` | `--color-text-tertiary` (dark value used in light for contrast) |
 
-Colour appears only where it carries meaning: data (language bars, the activity heatmap), app icons, project badges, and the two "action/status" accents ("Open to roles", "Live demo").
+Colour appears only where it carries meaning: data (language bars, the contribution chart), project logos, app icons, project badges, and the two "action/status" accents ("Open to roles", "Live demo").
 
 ---
 
@@ -62,29 +62,36 @@ The README picks a variant with `<picture>` sources (`media="(max-width: 600px) 
 | Asset | Builder | Data |
 |---|---|---|
 | `hero` | `build-hero.ts` | identity, latest activity |
-| `github-year` | `build-github-stats.ts` | contributions, calendar, overview |
-| `project-<slug>` | `build-projects.ts` | static facts + screenshots in `data/shots/` |
+| `github-year` | `build-github-stats.ts` | contributions, calendar, overview, open-source totals |
+| `project-<slug>` | `build-projects.ts` | static facts + screenshots in `data/shots/`; my PR and commit counts are live (`openSource.authored`) |
+| `opensource` | `build-opensource.ts` | `openSource`: merged and open PRs in outside projects; logos in `data/logos/` |
 | `codebase` | `build-codebase.ts` | language bytes |
 | `stack` | `build-stack.ts` | static |
-| `activity` | `build-activity.ts` | contribution calendar (last 365 days) |
 | `section-work` | `build-section.ts` | project count |
-| `timeline` | `build-timeline.ts` | recent engineering events |
 | `journey` | `build-journey.ts` | static experience and recognition |
 | `btn-<id>` | `build-buttons.ts` | static (link buttons, wrapped in `<a>` in the README) |
 
-Each card writes `<name>-{dark,light}.svg` and `<name>-compact-{dark,light}.svg`. Buttons write `btn-<id>-{dark,light}.svg` only.
+Each card writes `<name>-{dark,light}.svg` and `<name>-compact-{dark,light}.svg`. Project cards write only the compact pair: two sit side by side on desktop and stack on phones. Buttons write `btn-<id>-{dark,light}.svg` only.
 
 ## README layout
 
 - Everything sits inside one `<div align="center">`. There is no plain markdown text, so nothing breaks the glass look.
 - Each card is a pair of `<picture>` elements on one line: a desktop one, whose `(max-width: 600px)` source points at the 0×0 `assets/blank.svg`, and a phone one, whose `(min-width: 601px)` source points at the blank. Theme queries are kept on their own sources because GitHub's `<themed-picture>` script rewrites any `media` containing `prefers-color-scheme` when a user forces a theme, and that would drop a combined width condition.
-- Links are glass button images inside `<a href>`, so they stay clickable.
+- Links are images inside `<a href>`: the glass buttons, the project cards and the open source card (an ↗ marks the cards).
+- Order: intro, links, at a glance, selected work, open source, experience, toolbox, languages. There is no activity heatmap or event feed, because GitHub shows its own right below the README.
+
+## Open source card
+
+- Refreshed by the scheduled workflow. Counts public **merged** PRs outside the owners in `NOT_OUTSIDE` (`fetch-data.ts`): own account, team, employer and club orgs, and practice repos. **Add new team orgs there**, then update the card's link in the README (the validator prints an error until they match).
+- The totals count every project. The grid shows the nine with the most stars.
+- A new project's logo is its organization's avatar, saved once to `data/logos/<owner>__<repo>.png` (or `.jpg`). Projects under a personal account show a letter, because that avatar is usually a photo of a person. To use a real logo, add the file by hand.
+- If GitHub can't answer, the last good data stays and the workflow run shows a warning.
 - `build-assets.mjs` points the README at content-hashed copies (`assets/v/<name>.<hash>.svg`). GitHub's image CDN can keep serving an old copy of a same-named file after a push, and the `/raw/` redirect drops query strings, so `?v=` cache-busting doesn't work. A new filename per content change does. Identical content is one git blob, so the copies cost no storage, and stale copies are deleted on each build.
 
 ## Rules (enforced by `scripts/validate.mjs`)
 
 - Allowed: gradients, filters, clip paths, masks, rounded corners, embedded `data:` images and fonts.
 - Forbidden: `<script>`, `<foreignObject>`, `on*=` handlers, external `href`/`src`/`url()`, `@import`, animation.
-- Budgets: 80KB per card (section header 60KB, activity 120KB, project cards 280KB), 30KB per button.
+- Budgets: 80KB per card (section header 60KB, open source and project cards 120KB), 30KB per button.
 - Every variant must embed its Inter subset and have an accessible `<title>`.
 - Text that numbers depend on (active days etc.) always uses the last 365 calendar days, so figures agree across components.

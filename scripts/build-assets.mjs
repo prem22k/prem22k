@@ -3,7 +3,7 @@
  * Master SVG asset generator for prem22k's GitHub profile README.
  * Design system: Liquid Glass (see README-DESIGN-SYSTEM.md, engine in scripts/glass/).
  *
- * Every card renders 4 variants:
+ * Every card renders 4 variants (project cards only the compact pair, shown two per row on desktop):
  *   assets/<name>-dark.svg, assets/<name>-light.svg                  (wide, 800px, desktop)
  *   assets/<name>-compact-dark.svg, assets/<name>-compact-light.svg  (compact, 400px, phones)
  * Link buttons render 2 variants: assets/btn-<id>-{dark,light}.svg
@@ -19,9 +19,8 @@ import { renderGitHubStatsSVG } from './build-github-stats.ts';
 import { renderProjectCardSVG, PROJECT_SLUGS } from './build-projects.ts';
 import { renderCodebaseSVG } from './build-codebase.ts';
 import { renderStackSVG } from './build-stack.ts';
-import { renderActivitySVG } from './build-activity.ts';
+import { renderOpenSourceSVG } from './build-opensource.ts';
 import { renderSectionHeaderSVG } from './build-section.ts';
-import { renderTimelineSVG } from './build-timeline.ts';
 import { renderJourneySVG } from './build-journey.ts';
 import { renderButtonSVG, BUTTONS } from './build-buttons.ts';
 
@@ -39,23 +38,22 @@ const GENERATORS = [
   { name: 'hero', fn: (o) => renderHeroSVG({ ...o, data }) },
   { name: 'github-year', fn: (o) => renderGitHubStatsSVG({ ...o, data }) },
   { name: 'section-work', fn: (o) => renderSectionHeaderSVG({ ...o, id: 'work' }) },
-  ...PROJECT_SLUGS.map((slug) => ({ name: `project-${slug}`, fn: (o) => renderProjectCardSVG({ ...o, slug }) })),
+  ...PROJECT_SLUGS.map((slug) => ({ name: `project-${slug}`, layouts: ['compact'], fn: ({ mode }) => renderProjectCardSVG({ slug, mode, data }) })),
+  { name: 'opensource', fn: (o) => renderOpenSourceSVG({ ...o, data }) },
   { name: 'codebase', fn: (o) => renderCodebaseSVG({ ...o, data }) },
   { name: 'stack', fn: (o) => renderStackSVG(o) },
-  { name: 'activity', fn: (o) => renderActivitySVG({ ...o, data }) },
-  { name: 'timeline', fn: (o) => renderTimelineSVG({ ...o, data }) },
   { name: 'journey', fn: (o) => renderJourneySVG(o) },
 ];
 
 for (const gen of GENERATORS) {
-  for (const layout of ['wide', 'compact']) {
+  for (const layout of gen.layouts ?? ['wide', 'compact']) {
     for (const mode of ['dark', 'light']) {
       const svg = gen.fn({ mode, layout });
       const file = layout === 'wide' ? `${gen.name}-${mode}.svg` : `${gen.name}-compact-${mode}.svg`;
       writeFileSync(resolve(ASSETS_DIR, file), svg, 'utf8');
     }
   }
-  console.log(`  ✔ assets/${gen.name}-{dark,light}.svg + compact variants`);
+  console.log(`  ✔ assets/${gen.name} (${(gen.layouts ?? ['wide', 'compact']).join(' + ')}, dark + light)`);
 }
 
 for (const { id } of BUTTONS) {

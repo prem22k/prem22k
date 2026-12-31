@@ -4,7 +4,7 @@
  * One frosted sheet with a header and a grid of widget tiles:
  *   - Contributions (last 12 months) with a monthly bar strip
  *   - Active days as an Activity-style ring (last 365 calendar days)
- *   - Current / longest streak, authored repos, total stars, languages
+ *   - Current / longest streak, authored repos, total stars, outside open-source projects
  *
  * Wide (800): two rows on a 5-column grid. Compact (400): stacked mobile layout.
  */
@@ -61,8 +61,8 @@ interface Stats {
   authoredRepos: number;
   publicRepos: number;
   totalStars: number;
-  languages: number;
-  topLanguage: { name: string; percentage: number } | null;
+  openSourceProjects: number;
+  openSourcePrs: number;
 }
 
 export function computeStats(profile: FetchedProfileData | null): Stats {
@@ -140,9 +140,6 @@ export function computeStats(profile: FetchedProfileData | null): Stats {
   };
   const rangeLabel = win.length ? `${fmtMonthYear(win[0].date)} – ${fmtMonthYear(win[win.length - 1].date)}` : 'Last 12 months';
 
-  const langs = profile?.codebase?.languages ?? [];
-  const top = [...langs].sort((a, b) => b.bytes - a.bytes)[0];
-
   return {
     contributions: profile?.contributions?.last12MonthsContributions ?? win.reduce((a, d) => a + d.count, 0),
     activeDays,
@@ -159,8 +156,8 @@ export function computeStats(profile: FetchedProfileData | null): Stats {
     authoredRepos: profile?.overview?.authoredRepos ?? 28,
     publicRepos: profile?.overview?.publicRepos ?? 38,
     totalStars: profile?.overview?.totalStars ?? 0,
-    languages: profile?.codebase?.languagesCount ?? langs.length,
-    topLanguage: top ? { name: top.name, percentage: top.percentage } : null,
+    openSourceProjects: profile?.openSource?.projects.length ?? 0,
+    openSourcePrs: profile?.openSource?.mergedPrs ?? 0,
   };
 }
 
@@ -442,11 +439,7 @@ export function renderGitHubStatsSVG(options: GitHubStatsOptions = {}): string {
   const headerH = compact ? 58 : 66;
 
   const { current, longest } = streakTiles(s);
-  const langCaption = s.topLanguage
-    ? compact
-      ? s.topLanguage.name
-      : `${s.topLanguage.name} ${Math.round(s.topLanguage.percentage)}%`
-    : 'by bytes';
+  const projects = s.openSourceProjects === 1 ? 'project' : 'projects';
 
   const innerW = W - P * 2 - sheetPad * 2;
   const row1H = compact ? 216 : 156;
@@ -467,7 +460,7 @@ export function renderGitHubStatsSVG(options: GitHubStatsOptions = {}): string {
     desc:
       `${formatNumber(s.contributions)} contributions in the last 12 months; active on ${s.activeDays} of ${s.windowDays} days; ` +
       `current streak ${s.currentStreak} days, longest ${s.longestStreak} days; ${s.authoredRepos} authored of ${s.publicRepos} public repositories; ` +
-      `${s.totalStars} stars; ${s.languages} languages.`,
+      `${s.totalStars} stars; ${s.openSourcePrs} merged pull requests in ${s.openSourceProjects} outside open-source ${projects}.`,
     seed: compact ? 'github-year-compact' : 'github-year',
   });
 
@@ -502,7 +495,7 @@ export function renderGitHubStatsSVG(options: GitHubStatsOptions = {}): string {
       longest,
       { label: 'Authored repos', value: formatNumber(s.authoredRepos), caption: `of ${s.publicRepos} public` },
       { label: 'Total stars', value: formatNumber(s.totalStars), caption: 'on own repos' },
-      { label: 'Languages', value: formatNumber(s.languages), caption: langCaption },
+      { label: 'Open source', value: formatNumber(s.openSourceProjects), unit: projects, caption: `${s.openSourcePrs} merged PRs` },
     ];
     tiles.forEach((t, i) => smallTile(d, { x: ix + (col + gap) * i, y, w: col, h: smallH }, { ...t, compact: false }));
   } else {
@@ -518,7 +511,7 @@ export function renderGitHubStatsSVG(options: GitHubStatsOptions = {}): string {
     const row = [
       { label: 'Authored', value: formatNumber(s.authoredRepos), caption: `of ${s.publicRepos} public` },
       { label: 'Stars', value: formatNumber(s.totalStars), caption: 'on own repos' },
-      { label: 'Languages', value: formatNumber(s.languages), caption: langCaption },
+      { label: 'Open source', value: formatNumber(s.openSourceProjects), caption: projects },
     ];
     row.forEach((t, i) => smallTile(d, { x: ix + (third + gap) * i, y, w: third, h: smallH }, { ...t, compact: true }));
   }

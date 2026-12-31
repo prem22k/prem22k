@@ -8,6 +8,36 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const PROFILE_JSON_PATH = path.join(DATA_DIR, 'profile.json');
 const MANUAL_JSON_PATH = path.join(DATA_DIR, 'manual.json');
+const LOGOS_DIR = path.join(DATA_DIR, 'logos');
+
+/** Not counted as outside open source: own account, team/employer/club orgs, and practice repos. */
+const NOT_OUTSIDE = [
+  'prem22k', 'zync-meet', 'Servx-lab', 'Engine-NEXUS', 'cloudcommunityclub', 'elevatebox', 'VMAX-OCEAN', 'ChitkulLakshya',
+  'firstcontributions', 'codedex-io',
+];
+const outsidePrs = (state: 'merged' | 'open') =>
+  `is:pr is:public is:${state} author:prem22k ${NOT_OUTSIDE.map((o) => `-user:${o}`).join(' ')}`;
+/** The "Open source" card links here, so visitors see exactly the pull requests it counts (checked by validate.mjs). */
+export const OPEN_SOURCE_URL = `https://github.com/search?type=pullrequests&q=${encodeURIComponent(outsidePrs('merged'))}`;
+
+export interface OpenSourceProject {
+  /** "owner/repo" */
+  repo: string;
+  stars: number;
+  /** Pull requests in this state (merged or open). */
+  prs: number;
+}
+
+export interface OpenSourceData {
+  fetchedAt: string;
+  mergedPrs: number;
+  projects: OpenSourceProject[];
+  latest: { repo: string; title: string; mergedAt: string };
+  openPrs: number;
+  inReview: OpenSourceProject[];
+  /** My own share of the featured team projects. */
+  authored: { zyncPrs: number; servxPrs: number; nexusLinuxCommits: number };
+}
 
 export interface RecentActivityEvent {
   date: string;       // e.g. "05 SEP"
@@ -59,6 +89,7 @@ export interface FetchedProfileData {
     fetchedAt: string;
     events: RecentActivityEvent[];
   };
+  openSource?: OpenSourceData;
   manualData?: Record<string, unknown>;
 }
 
@@ -77,6 +108,116 @@ async function fetchJson<T>(url: string, headers: Record<string, string> = {}): 
     return (await res.json()) as T;
   } catch (err) {
     console.warn(`[fetch-data] Failed to fetch ${url}:`, err);
+    return null;
+  }
+}
+
+async function graphql<T>(token: string, query: string, variables: Record<string, unknown>): Promise<T> {
+  const res = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: { 'User-Agent': 'prem22k-readme-builder', Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ query, variables }),
+  });
+  const body = (await res.json()) as { data?: T; errors?: Array<{ message: string }> };
+  if (!res.ok || body.errors || !body.data) throw new Error(body.errors?.[0]?.message ?? `GraphQL returned ${res.status}`);
+  return body.data;
+}
+
+interface PrNode {
+  title: string;
+  mergedAt: string | null;
+  repository: { nameWithOwner: string; stargazerCount: number; owner: { __typename: string; avatarUrl: string } };
+}
+
+async function searchPrs(token: string, q: string): Promise<PrNode[]> {
+  const nodes: PrNode[] = [];
+  let after: string | null = null;
+  do {
+    const { search }: { search: { pageInfo: { hasNextPage: boolean; endCursor: string }; nodes: PrNode[] } } = await graphql(
+      token,
+      `query($q: String!, $after: String) { search(query: $q, type: ISSUE, first: 100, after: $after) {
+        pageInfo { hasNextPage endCursor }
+        nodes { ... on PullRequest { title mergedAt repository { nameWithOwner stargazerCount owner { __typename avatarUrl(size: 80) } } } }
+      } }`,
+      { q, after }
+    );
+    nodes.push(...search.nodes);
+    after = search.pageInfo.hasNextPage ? search.pageInfo.endCursor : null;
+  } while (after);
+  return nodes;
+}
+
+export function groupByRepo(prs: PrNode[]): OpenSourceProject[] {
+  const byRepo = new Map<string, OpenSourceProject>();
+  for (const { repository: r } of prs) {
+    const p = byRepo.get(r.nameWithOwner) ?? { repo: r.nameWithOwner, stars: r.stargazerCount, prs: 0 };
+    p.prs += 1;
+    byRepo.set(r.nameWithOwner, p);
+  }
+  return [...byRepo.values()].sort((a, b) => b.stars - a.stars || a.repo.localeCompare(b.repo));
+}
+
+/** Path of a project's logo without its extension: data/logos/<owner>__<repo>. */
+export const logoBase = (repo: string) => path.join(LOGOS_DIR, repo.replace('/', '__'));
+
+/** Save an organization's avatar as the project logo, once. Personal accounts are skipped: their avatar is a photo of a person. */
+async function saveLogo({ nameWithOwner, owner }: PrNode['repository']): Promise<void> {
+  const base = logoBase(nameWithOwner);
+  if (owner.__typename !== 'Organization' || fs.existsSync(`${base}.png`) || fs.existsSync(`${base}.jpg`)) return;
+  try {
+    const res = await fetch(owner.avatarUrl);
+    const bytes = Buffer.from(await res.arrayBuffer());
+    const ext = bytes[0] === 0x89 && bytes[1] === 0x50 ? 'png' : bytes[0] === 0xff && bytes[1] === 0xd8 ? 'jpg' : null;
+    if (!res.ok || !ext || bytes.length > 40_000) throw new Error(`unusable avatar (${res.status}, ${bytes.length} bytes)`);
+    fs.mkdirSync(LOGOS_DIR, { recursive: true });
+    fs.writeFileSync(`${base}.${ext}`, bytes);
+  } catch (err) {
+    console.warn(`[fetch-data] No logo for ${nameWithOwner}, the card shows a letter instead:`, err);
+  }
+}
+
+/** Public pull requests to other people's projects. Returns null when GitHub can't answer, so the caller keeps the last good data. */
+export async function fetchOpenSource(token: string | undefined, userNodeId: string | undefined): Promise<OpenSourceData | null> {
+  try {
+    if (!token || !userNodeId) throw new Error('needs GITHUB_TOKEN and the user id');
+    const [merged, open, mine] = await Promise.all([
+      searchPrs(token, outsidePrs('merged')),
+      searchPrs(token, outsidePrs('open')),
+      graphql<{
+        zync: { issueCount: number };
+        servx: { issueCount: number };
+        nexus: { defaultBranchRef: { target: { history: { totalCount: number } } } };
+      }>(
+        token,
+        `query($id: ID!) {
+          zync: search(query: "repo:zync-meet/Zync is:pr is:merged author:prem22k", type: ISSUE) { issueCount }
+          servx: search(query: "repo:Servx-lab/ServX is:pr is:merged author:prem22k", type: ISSUE) { issueCount }
+          nexus: repository(owner: "Engine-NEXUS", name: "linux") { defaultBranchRef { target { ... on Commit { history(author: { id: $id }) { totalCount } } } } }
+        }`,
+        { id: userNodeId }
+      ),
+    ]);
+    const authored = {
+      zyncPrs: mine.zync.issueCount,
+      servxPrs: mine.servx.issueCount,
+      nexusLinuxCommits: mine.nexus.defaultBranchRef.target.history.totalCount,
+    };
+    // Search can briefly return nothing while GitHub reindexes; never publish that as "0 projects".
+    if (!merged.length || Object.values(authored).some((n) => !n)) throw new Error('GitHub returned an empty result');
+    for (const pr of merged) await saveLogo(pr.repository);
+    const latest = merged.reduce((a, b) => (b.mergedAt! > a.mergedAt! ? b : a));
+    return {
+      fetchedAt: new Date().toISOString(),
+      mergedPrs: merged.length,
+      projects: groupByRepo(merged),
+      latest: { repo: latest.repository.nameWithOwner, title: latest.title, mergedAt: latest.mergedAt! },
+      openPrs: open.length,
+      inReview: groupByRepo(open),
+      authored,
+    };
+  } catch (err) {
+    // "::warning::" also shows this on the workflow run's summary page.
+    console.warn(`::warning::Open source data not refreshed, keeping the last good copy: ${err instanceof Error ? err.message : err}`);
     return null;
   }
 }
@@ -117,6 +258,7 @@ export async function fetchProfileData(username: string = 'prem22k'): Promise<Fe
 
   // 1. Fetch user profile
   interface GhUser {
+    node_id: string;
     name?: string;
     login: string;
     bio?: string;
@@ -214,6 +356,7 @@ export async function fetchProfileData(username: string = 'prem22k'): Promise<Fe
     type: string;
     repo: { name: string; url: string };
     created_at: string;
+    public: boolean;
     payload?: {
       action?: string;
       ref?: string;
@@ -228,6 +371,8 @@ export async function fetchProfileData(username: string = 'prem22k'): Promise<Fe
   const rawEvents = (await fetchJson<GhEvent[]>(`https://api.github.com/users/${username}/events?per_page=100`, authHeader)) || [];
   const filteredEvents = rawEvents.filter(e => {
     if (!e || !e.repo || !e.created_at) return false;
+    // A personal token also returns private events; this file is public, so never keep them.
+    if (!e.public) return false;
     // Engineering events only: issues, stars, forks, comments etc. aren't shipped work.
     if (!['PushEvent', 'PullRequestEvent', 'CreateEvent', 'PublicEvent', 'ReleaseEvent'].includes(e.type)) return false;
     // Branch/tag creation is noise in an activity feed; repository creation is kept.
@@ -246,6 +391,7 @@ export async function fetchProfileData(username: string = 'prem22k'): Promise<Fe
     repoUrl: string;
     head?: string;
     refType?: string;
+    action?: string;
     initialContext?: string;
   }> = [];
 
@@ -277,6 +423,7 @@ export async function fetchProfileData(username: string = 'prem22k'): Promise<Fe
         repoUrl,
         head: e.payload?.head,
         refType: e.payload?.ref_type,
+        action: e.payload?.action,
         initialContext,
       });
     }
@@ -305,6 +452,8 @@ export async function fetchProfileData(username: string = 'prem22k'): Promise<Fe
       eventVerb = 'open-sourced';
     } else if (item.type === 'ReleaseEvent') {
       eventVerb = 'released';
+    } else if (item.type === 'PullRequestEvent' && item.action !== 'merged') {
+      eventVerb = `${item.action ?? 'updated'} PR`;
     } else if (item.type === 'PullRequestEvent' || /^Merge pull request #\d+/i.test(context)) {
       eventVerb = 'merged PR';
     }
@@ -344,6 +493,8 @@ export async function fetchProfileData(username: string = 'prem22k'): Promise<Fe
   const finalRecentEvents = normalizedEvents.length > 0
     ? normalizedEvents
     : (previousData.recentActivity?.events || []);
+
+  const openSource = (await fetchOpenSource(token, user?.node_id)) ?? previousData.openSource;
 
   const createdAt = user?.created_at || previousData.identity?.createdAt || '2024-03-28T07:46:18Z';
   const accountAgeDays = Math.floor((Date.now() - Date.parse(createdAt)) / 86400000);
@@ -417,6 +568,7 @@ export async function fetchProfileData(username: string = 'prem22k'): Promise<Fe
       fetchedAt: new Date().toISOString(),
       events: finalRecentEvents,
     },
+    openSource,
     manualData,
   };
 
@@ -439,6 +591,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       console.log(`  - ${data.contributions.currentYear} Contributions: ${data.contributions.yearContributions.toLocaleString()}`);
       console.log(`  - Source Code: ${(data.codebase.totalBytes / (1024 * 1024)).toFixed(2)} MB (~${data.codebase.estimatedLines.toLocaleString()} LOC)`);
       console.log(`  - Core Languages: ${data.codebase.languagesCount}`);
+      console.log(`  - Open source: ${data.openSource?.mergedPrs ?? 0} merged PRs in ${data.openSource?.projects.length ?? 0} outside projects`);
       console.log(`  - Recent Activity Events: ${data.recentActivity?.events?.length || 0}`);
     })
     .catch((err) => {

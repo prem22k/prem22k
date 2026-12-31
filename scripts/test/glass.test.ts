@@ -7,9 +7,9 @@ import { renderGitHubStatsSVG } from '../build-github-stats.ts';
 import { renderProjectCardSVG, PROJECT_SLUGS } from '../build-projects.ts';
 import { renderCodebaseSVG } from '../build-codebase.ts';
 import { renderStackSVG } from '../build-stack.ts';
-import { renderActivitySVG } from '../build-activity.ts';
+import { renderOpenSourceSVG, cleanTitle } from '../build-opensource.ts';
+import { groupByRepo, type OpenSourceData } from '../fetch-data.ts';
 import { renderSectionHeaderSVG } from '../build-section.ts';
-import { renderTimelineSVG } from '../build-timeline.ts';
 import { renderJourneySVG } from '../build-journey.ts';
 import { renderButtonSVG, BUTTONS } from '../build-buttons.ts';
 
@@ -65,21 +65,74 @@ test('doc: render embeds the font and stays self-contained', () => {
 const builders: Array<[string, (o: { mode: 'dark' | 'light'; layout: 'wide' | 'compact' }) => string]> = [
   ['hero', (o) => renderHeroSVG(o)],
   ['github-year', (o) => renderGitHubStatsSVG(o)],
-  ...PROJECT_SLUGS.map((slug): [string, (o: { mode: 'dark' | 'light'; layout: 'wide' | 'compact' }) => string] => [
-    `project-${slug}`,
-    (o) => renderProjectCardSVG({ ...o, slug }),
-  ]),
+  ['opensource', (o) => renderOpenSourceSVG(o)],
   ['codebase', (o) => renderCodebaseSVG(o)],
   ['stack', (o) => renderStackSVG(o)],
-  ['activity', (o) => renderActivitySVG(o)],
   ['section-work', (o) => renderSectionHeaderSVG({ ...o, id: 'work' })],
-  ['timeline', (o) => renderTimelineSVG(o)],
   ['journey', (o) => renderJourneySVG(o)],
 ];
 
-test('timeline renders with no events', () => {
-  const svg = renderTimelineSVG({ mode: 'dark', layout: 'wide', data: { recentActivity: { fetchedAt: '', events: [] } } as never });
-  assert.match(svg, /^<svg/);
+const openSource = (count: number, over: Partial<OpenSourceData> = {}): { openSource: OpenSourceData } => ({
+  openSource: {
+    fetchedAt: '',
+    mergedPrs: count + 5,
+    projects: Array.from({ length: count }, (_, i) => ({ repo: `owner/project-${i + 1}`, stars: 5000 - i, prs: 1 })),
+    latest: { repo: 'owner/project-1', title: 'fix: a thing', mergedAt: '2027-01-02T00:00:00Z' },
+    openPrs: 0,
+    inReview: [],
+    authored: { zyncPrs: 1234, servxPrs: 77, nexusLinuxCommits: 300 },
+    ...over,
+  },
+});
+
+test('open source: totals count every project, the grid stops at nine', () => {
+  for (const layout of ['wide', 'compact'] as const) {
+    const svg = renderOpenSourceSVG({ layout, data: openSource(12) });
+    assert.match(svg, />Top 9 of 12 by stars</);
+    assert.match(svg, />12</);
+    assert.match(svg, />17</);
+    assert.match(svg, />project-9</);
+    assert.doesNotMatch(svg, />project-10</);
+    assert.doesNotMatch(svg, /in review/);
+  }
+});
+
+test('open source: renders one project, long names, generic names and hostile titles', () => {
+  const data = openSource(1, {
+    projects: [{ repo: 'some-very-long-organization-name/a-repository-with-an-extremely-long-name', stars: 3, prs: 104 }],
+    latest: { repo: 'formio/react', title: `feat(x)!: <script>alert(1)</script> & ${'very long title '.repeat(20)}`, mergedAt: '2027-01-02T00:00:00Z' },
+    openPrs: 40,
+    inReview: Array.from({ length: 30 }, (_, i) => ({ repo: `acme-${i}/react`, stars: 1, prs: 1 })),
+  });
+  for (const layout of ['wide', 'compact'] as const) {
+    const svg = renderOpenSourceSVG({ layout, data });
+    assert.doesNotMatch(svg, /<script/i);
+    assert.match(svg, /acme-0\/react/); // never just "react"
+    assert.match(svg, /and 22 more/);
+  }
+  assert.throws(() => renderOpenSourceSVG({ data: openSource(0) }), /no openSource data/);
+});
+
+test('open source: titles lose their commit prefix, pull requests group by repository', () => {
+  assert.equal(cleanTitle('fix(cookies,storage): match `special` names'), 'Match special names');
+  assert.equal(cleanTitle('[threlte/flex] Remove mitt'), 'Remove mitt');
+  assert.equal(cleanTitle('An ArrayBuffer is one parameter'), 'An ArrayBuffer is one parameter');
+  const pr = (nameWithOwner: string, stargazerCount: number) => ({ title: '', mergedAt: null, repository: { nameWithOwner, stargazerCount, owner: { __typename: 'User', avatarUrl: '' } } });
+  assert.deepEqual(groupByRepo([pr('a/x', 1), pr('b/y', 9), pr('a/x', 1)]), [{ repo: 'b/y', stars: 9, prs: 1 }, { repo: 'a/x', stars: 1, prs: 2 }]);
+});
+
+test('project cards: 400px, deterministic, self-contained, with live counts', () => {
+  const data = openSource(1);
+  for (const slug of PROJECT_SLUGS) {
+    for (const mode of ['dark', 'light'] as const) {
+      const svg = renderProjectCardSVG({ slug, mode, data });
+      assert.match(svg.slice(0, svg.indexOf('>')), new RegExp(`width="${WIDTH.compact}"`));
+      assert.doesNotMatch(svg, /(?:href|src)="(?!#|data:)/);
+      assert.equal(renderProjectCardSVG({ slug, mode, data }), svg);
+    }
+  }
+  assert.match(renderProjectCardSVG({ slug: 'zync', data }), />1,234</);
+  assert.match(renderProjectCardSVG({ slug: 'nexus', data }), />300</);
 });
 
 test('buttons: every button renders in both themes, self-contained and deterministic', () => {

@@ -9,6 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { OPEN_SOURCE_URL } from './fetch-data.ts';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const ASSETS_DIR = path.join(ROOT_DIR, 'assets');
@@ -34,33 +36,34 @@ if (fs.existsSync(PROFILE_JSON_PATH)) {
     assert(data.overview && typeof data.overview.publicRepos === 'number', 'profile.json must contain overview.publicRepos');
     assert(data.contributions && data.contributions.currentYear, 'profile.json must contain contributions.currentYear');
     assert(Array.isArray(data.contributions?.calendar) && data.contributions.calendar.length >= 365, 'profile.json must contain a 365-day calendar');
+    assert(data.openSource?.projects?.length > 0 && data.openSource.mergedPrs > 0, 'profile.json must contain openSource projects');
     console.log('  ✔ data/profile.json is valid');
   } catch (err) {
     assert(false, `data/profile.json is invalid JSON: ${err.message}`);
   }
 }
 
-// 2. Generated SVGs: 4 variants per component
+// 2. Generated SVGs: 4 variants per component (project cards: compact only)
 const COMPONENTS = [
   { name: 'hero', budgetKb: 80 },
   { name: 'github-year', budgetKb: 80 },
   { name: 'section-work', budgetKb: 60 },
-  { name: 'project-zync', budgetKb: 280 },
-  { name: 'project-mahayuddh', budgetKb: 280 },
-  { name: 'project-nexus', budgetKb: 280 },
-  { name: 'project-servx', budgetKb: 280 },
+  { name: 'project-zync', budgetKb: 120, compactOnly: true },
+  { name: 'project-mahayuddh', budgetKb: 120, compactOnly: true },
+  { name: 'project-nexus', budgetKb: 120, compactOnly: true },
+  { name: 'project-servx', budgetKb: 120, compactOnly: true },
+  { name: 'opensource', budgetKb: 120 },
   { name: 'codebase', budgetKb: 80 },
   { name: 'stack', budgetKb: 80 },
-  { name: 'activity', budgetKb: 120 },
-  { name: 'timeline', budgetKb: 80 },
   { name: 'journey', budgetKb: 80 },
 ];
 const BUTTON_IDS = ['portfolio', 'linkedin', 'x', 'threads', 'email', 'live', 'source'];
 const VARIANTS = ['dark', 'light', 'compact-dark', 'compact-light'];
 
 let svgCount = 0;
-for (const { name, budgetKb } of COMPONENTS) {
+for (const { name, budgetKb, compactOnly } of COMPONENTS) {
   for (const variant of VARIANTS) {
+    if (compactOnly && !variant.startsWith('compact')) continue;
     const svgFile = `${name}-${variant}.svg`;
     const filePath = path.join(ASSETS_DIR, svgFile);
     assert(fs.existsSync(filePath), `Asset ${svgFile} must exist`);
@@ -133,6 +136,7 @@ assert(fs.existsSync(readmePath), 'README.md must exist');
 if (fs.existsSync(readmePath)) {
   const readmeContent = fs.readFileSync(readmePath, 'utf8');
   assert(!/<br \/>\s*<br \/>/.test(readmeContent), 'README.md must separate blocks with a single <br /> (spacing lives in the SVGs)');
+  assert(readmeContent.includes(OPEN_SOURCE_URL.replaceAll('&', '&amp;')), 'README.md must link the open source card to OPEN_SOURCE_URL (fetch-data.ts)');
   const imgMatches = [...readmeContent.matchAll(/(?:src|srcset)="([^"]+)"/g)];
   for (const match of imgMatches) {
     const refPath = match[1].split('?')[0];
