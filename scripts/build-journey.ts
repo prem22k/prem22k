@@ -69,9 +69,10 @@ const EXPERIENCE: Job[] = [
     dates: 'Oct 2026 – Present',
     glyph: 'briefcase',
     bullets: [
-      'Built TRH360’s doctor and care-guide apps, Android apps and AI phone booking line (healthcare).',
-      'Built DeltaMax, a WhatsApp marketing platform, from scratch: inbox, chatbots, billing, API and MCP.',
-      'Built the online store, admin dashboards and AI follow-up calls for Mahasiddhi (puja bookings).',
+      'Built DeltaMax (deltamax.ai), a WhatsApp marketing platform, from scratch: chatbots, billing, API.',
+      'Cut its database writes for send limits from 11.6 to 1 per message, at the same speed.',
+      'Built an AI phone agent that books doctor visits by voice, checking free slots during the call.',
+      'Made call rings and alerts work across web, Android and iPhone, with failures logged.',
       'Merged 350+ pull requests since October 2026.',
     ],
   },
