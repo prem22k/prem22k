@@ -69,8 +69,10 @@ const EXPERIENCE: Job[] = [
     dates: 'Oct 2026 – Present',
     glyph: 'briefcase',
     bullets: [
-      'Delivered TRH360, a healthcare app for patients, doctors, care guides, pharmacies and labs.',
-      'Shipped separate Android apps per role and in-app payments with Razorpay.',
+      'Built TRH360’s doctor and care-guide apps, Android apps and AI phone booking line (healthcare).',
+      'Built DeltaMax, a WhatsApp marketing platform, from scratch: inbox, chatbots, billing, API and MCP.',
+      'Built the online store, admin dashboards and AI follow-up calls for Mahasiddhi (puja bookings).',
+      'Merged 350+ pull requests since October 2026.',
     ],
   },
   {
@@ -99,17 +101,17 @@ const EXPERIENCE: Job[] = [
 const RECOGNITION: Award[] = [
   {
     event: 'Brainrot Hackathon',
-    placement: 'Double-Track Winner',
+    placement: 'Track Winner',
     year: '2024',
     glyph: 'trophy',
-    text: '1st place in both tracks out of 1,224 entrants, for a full-stack real-time web app.',
+    text: 'Sole winner of the fintech track with MemeCoin Roulette, a solo build, among 270+ projects.',
   },
   {
-    event: 'JNTUH HackFusion-2K26',
-    placement: '5th Place Nationally',
+    event: 'JNTUH HackFusion 2026',
+    placement: '5th Place',
     year: '2026',
     glyph: 'medal',
-    text: 'Built and deployed an integrated hardware/software system in 48 hours, out of 230+ teams.',
+    text: 'Built a combined hardware and software system at a two-day hackathon with 230+ teams.',
   },
 ];
 
