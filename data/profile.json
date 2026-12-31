@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T07:02:28.834Z",
+  "generatedAt": "2026-12-31T08:02:20.018Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -9,7 +9,7 @@
     "blog": "https://premsai.dev/",
     "hireable": true,
     "createdAt": "2024-03-28T07:46:18Z",
-    "accountAgeDays": 1007
+    "accountAgeDays": 1008
   },
   "overview": {
     "publicRepos": 62,
@@ -18,7 +18,7 @@
     "totalForks": 1,
     "followers": 45,
     "following": 22,
-    "totalSizeKb": 307685
+    "totalSizeKb": 308072
   },
   "contributions": {
     "currentYear": 2026,
@@ -1878,19 +1878,19 @@
     ]
   },
   "codebase": {
-    "totalBytes": 12145501,
-    "estimatedLines": 303638,
+    "totalBytes": 12130864,
+    "estimatedLines": 303272,
     "languagesCount": 12,
     "languages": [
       {
         "name": "TypeScript",
-        "bytes": 8043095,
+        "bytes": 8027939,
         "repos": 14,
         "percentage": 66.2
       },
       {
         "name": "JavaScript",
-        "bytes": 2367716,
+        "bytes": 2368235,
         "repos": 24,
         "percentage": 19.5
       },
@@ -1957,7 +1957,7 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2026-12-31T07:02:28.834Z",
+    "fetchedAt": "2026-12-31T08:02:20.018Z",
     "events": [
       {
         "date": "31 DEC",
@@ -2022,7 +2022,7 @@
     ]
   },
   "openSource": {
-    "fetchedAt": "2026-12-31T07:02:28.833Z",
+    "fetchedAt": "2026-12-31T08:02:20.017Z",
     "mergedPrs": 11,
     "projects": [
       {
@@ -2080,7 +2080,7 @@
     "inReview": [
       {
         "repo": "qbittorrent/qBittorrent",
-        "stars": 43304,
+        "stars": 43305,
         "prs": 1
       },
       {
