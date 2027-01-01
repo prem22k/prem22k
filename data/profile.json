@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T04:19:38.337Z",
+  "generatedAt": "2027-01-01T14:02:57.909Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -9,7 +9,7 @@
     "blog": "https://premsai.dev/",
     "hireable": true,
     "createdAt": "2024-03-28T07:46:18Z",
-    "accountAgeDays": 1008
+    "accountAgeDays": 1009
   },
   "overview": {
     "publicRepos": 63,
@@ -18,17 +18,17 @@
     "totalForks": 1,
     "followers": 45,
     "following": 22,
-    "totalSizeKb": 307718
+    "totalSizeKb": 307744
   },
   "contributions": {
     "currentYear": 2027,
-    "yearContributions": 5,
-    "last12MonthsContributions": 8665,
+    "yearContributions": 10,
+    "last12MonthsContributions": 8670,
     "yearlyTotals": {
       "2024": 276,
       "2025": 1445,
       "2026": 8640,
-      "2027": 5
+      "2027": 10
     },
     "calendar": [
       {
@@ -1878,7 +1878,7 @@
       },
       {
         "date": "2027-01-01",
-        "count": 5,
+        "count": 10,
         "level": 1
       }
     ]
@@ -1963,8 +1963,28 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2027-01-01T04:19:38.337Z",
+    "fetchedAt": "2027-01-01T14:02:57.910Z",
     "events": [
+      {
+        "date": "01 JAN",
+        "rawDate": "2027-01-01T07:09:22Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "ark",
+        "repoFullName": "chakra-ui/ark",
+        "repoUrl": "https://github.com/chakra-ui/ark",
+        "context": "Pull request activity"
+      },
+      {
+        "date": "31 DEC",
+        "rawDate": "2026-12-31T17:54:35Z",
+        "type": "PushEvent",
+        "event": "pushed",
+        "repository": "mahayuddh",
+        "repoFullName": "prem22k/mahayuddh",
+        "repoUrl": "https://github.com/prem22k/mahayuddh",
+        "context": "Wait for your history before the first pick of the day is stored"
+      },
       {
         "date": "31 DEC",
         "rawDate": "2026-12-31T17:34:56Z",
@@ -1973,16 +1993,6 @@
         "repository": "solid-primitives",
         "repoFullName": "solidjs-community/solid-primitives",
         "repoUrl": "https://github.com/solidjs-community/solid-primitives",
-        "context": "Pull request activity"
-      },
-      {
-        "date": "31 DEC",
-        "rawDate": "2026-12-31T15:09:38Z",
-        "type": "PullRequestEvent",
-        "event": "opened PR",
-        "repository": "mahayuddh",
-        "repoFullName": "prem22k/mahayuddh",
-        "repoUrl": "https://github.com/prem22k/mahayuddh",
         "context": "Pull request activity"
       },
       {
@@ -2014,22 +2024,12 @@
         "repoFullName": "vuejs/language-tools",
         "repoUrl": "https://github.com/vuejs/language-tools",
         "context": "Pull request activity"
-      },
-      {
-        "date": "29 DEC",
-        "rawDate": "2026-12-29T17:06:12Z",
-        "type": "PullRequestEvent",
-        "event": "opened PR",
-        "repository": "solid-primitives",
-        "repoFullName": "solidjs-community/solid-primitives",
-        "repoUrl": "https://github.com/solidjs-community/solid-primitives",
-        "context": "Pull request activity"
       }
     ]
   },
   "openSource": {
-    "fetchedAt": "2027-01-01T04:19:38.337Z",
-    "mergedPrs": 13,
+    "fetchedAt": "2027-01-01T14:02:57.909Z",
+    "mergedPrs": 15,
     "projects": [
       {
         "repo": "SBoudrias/Inquirer.js",
@@ -2038,7 +2038,7 @@
       },
       {
         "repo": "formatjs/formatjs",
-        "stars": 14777,
+        "stars": 14776,
         "prs": 2
       },
       {
@@ -2052,13 +2052,18 @@
         "prs": 1
       },
       {
+        "repo": "chakra-ui/ark",
+        "stars": 5527,
+        "prs": 2
+      },
+      {
         "repo": "chakra-ui/zag",
-        "stars": 5334,
+        "stars": 5335,
         "prs": 1
       },
       {
         "repo": "threlte/threlte",
-        "stars": 3382,
+        "stars": 3383,
         "prs": 1
       },
       {
@@ -2068,7 +2073,7 @@
       },
       {
         "repo": "solidjs-community/solid-primitives",
-        "stars": 1587,
+        "stars": 1586,
         "prs": 3
       },
       {
@@ -2083,15 +2088,15 @@
       }
     ],
     "latest": {
-      "repo": "solidjs-community/solid-primitives",
-      "title": "fix(utils): do not prefix strings joined by add() with \"0\"",
-      "mergedAt": "2026-12-31T17:34:56Z"
+      "repo": "chakra-ui/ark",
+      "title": "fix(vue): emit the dismiss events from Drawer.Root",
+      "mergedAt": "2027-01-01T07:09:22Z"
     },
-    "openPrs": 10,
+    "openPrs": 8,
     "inReview": [
       {
         "repo": "qbittorrent/qBittorrent",
-        "stars": 43327,
+        "stars": 43345,
         "prs": 1
       },
       {
@@ -2101,18 +2106,13 @@
       },
       {
         "repo": "bombshell-dev/clack",
-        "stars": 8188,
+        "stars": 8187,
         "prs": 1
       },
       {
         "repo": "chakra-ui/panda",
-        "stars": 6292,
+        "stars": 6291,
         "prs": 1
-      },
-      {
-        "repo": "chakra-ui/ark",
-        "stars": 5527,
-        "prs": 2
       },
       {
         "repo": "vuejs/eslint-plugin-vue",
