@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T03:52:10.519Z",
+  "generatedAt": "2027-01-02T12:43:37.886Z",
   "username": "prem22k",
   "identity": {
     "name": "Prem Sai Kota",
@@ -9,7 +9,7 @@
     "blog": "https://premsai.dev/",
     "hireable": true,
     "createdAt": "2024-03-28T07:46:18Z",
-    "accountAgeDays": 1009
+    "accountAgeDays": 1010
   },
   "overview": {
     "publicRepos": 63,
@@ -18,17 +18,17 @@
     "totalForks": 1,
     "followers": 45,
     "following": 22,
-    "totalSizeKb": 307909
+    "totalSizeKb": 307974
   },
   "contributions": {
     "currentYear": 2027,
-    "yearContributions": 48,
-    "last12MonthsContributions": 8745,
+    "yearContributions": 50,
+    "last12MonthsContributions": 8747,
     "yearlyTotals": {
       "2024": 276,
       "2025": 1445,
       "2026": 8677,
-      "2027": 48
+      "2027": 50
     },
     "calendar": [
       {
@@ -1883,8 +1883,8 @@
       },
       {
         "date": "2027-01-02",
-        "count": 0,
-        "level": 0
+        "count": 2,
+        "level": 1
       }
     ]
   },
@@ -1968,8 +1968,18 @@
     ]
   },
   "recentActivity": {
-    "fetchedAt": "2027-01-02T03:52:10.519Z",
+    "fetchedAt": "2027-01-02T12:43:37.886Z",
     "events": [
+      {
+        "date": "02 JAN",
+        "rawDate": "2027-01-02T09:13:22Z",
+        "type": "PullRequestEvent",
+        "event": "merged PR",
+        "repository": "qBittorrent",
+        "repoFullName": "qbittorrent/qBittorrent",
+        "repoUrl": "https://github.com/qbittorrent/qBittorrent",
+        "context": "Pull request activity"
+      },
       {
         "date": "01 JAN",
         "rawDate": "2027-01-01T07:09:22Z",
@@ -2019,23 +2029,18 @@
         "repoFullName": "honojs/middleware",
         "repoUrl": "https://github.com/honojs/middleware",
         "context": "Pull request activity"
-      },
-      {
-        "date": "30 DEC",
-        "rawDate": "2026-12-30T01:15:16Z",
-        "type": "PullRequestEvent",
-        "event": "merged PR",
-        "repository": "language-tools",
-        "repoFullName": "vuejs/language-tools",
-        "repoUrl": "https://github.com/vuejs/language-tools",
-        "context": "Pull request activity"
       }
     ]
   },
   "openSource": {
-    "fetchedAt": "2027-01-02T03:52:10.519Z",
-    "mergedPrs": 15,
+    "fetchedAt": "2027-01-02T12:43:37.885Z",
+    "mergedPrs": 16,
     "projects": [
+      {
+        "repo": "qbittorrent/qBittorrent",
+        "stars": 43410,
+        "prs": 1
+      },
       {
         "repo": "SBoudrias/Inquirer.js",
         "stars": 21652,
@@ -2048,7 +2053,7 @@
       },
       {
         "repo": "porsager/postgres",
-        "stars": 8788,
+        "stars": 8789,
         "prs": 1
       },
       {
@@ -2063,7 +2068,7 @@
       },
       {
         "repo": "chakra-ui/zag",
-        "stars": 5336,
+        "stars": 5337,
         "prs": 1
       },
       {
@@ -2093,17 +2098,12 @@
       }
     ],
     "latest": {
-      "repo": "chakra-ui/ark",
-      "title": "fix(vue): emit the dismiss events from Drawer.Root",
-      "mergedAt": "2027-01-01T07:09:22Z"
+      "repo": "qbittorrent/qBittorrent",
+      "title": "Close search tab with Cmd+W on macOS",
+      "mergedAt": "2027-01-02T09:13:22Z"
     },
-    "openPrs": 8,
+    "openPrs": 7,
     "inReview": [
-      {
-        "repo": "qbittorrent/qBittorrent",
-        "stars": 43385,
-        "prs": 1
-      },
       {
         "repo": "downshift-js/downshift",
         "stars": 12299,
@@ -2111,7 +2111,7 @@
       },
       {
         "repo": "bombshell-dev/clack",
-        "stars": 8185,
+        "stars": 8184,
         "prs": 1
       },
       {
